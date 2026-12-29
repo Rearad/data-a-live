@@ -215,11 +215,10 @@ diff --git a/osfmk/kern/work_interval.h b/osfmk/kern/work_interval.h
 index 8b46efb..13d4f59 100644
 --- a/osfmk/kern/work_interval.h
 +++ b/osfmk/kern/work_interval.h
-@@ -81,6 +81,20 @@ kern_work_interval_join(thread_t thread, mach_port_name_t port_name);
+@@ -81,6 +81,18 @@ kern_work_interval_join(thread_t thread, mach_port_name_t port_name);
  
  extern kern_return_t
  kern_work_interval_notify(thread_t thread, struct kern_work_interval_args* kwi_args);
-+#if defined(PANDORA)
 +/* 0322: an instance start (0), update (1) or finish (2), as work_interval_ctl_t. */
 +struct kern_work_interval_instance_args {
 +	uint64_t work_interval_id;
@@ -232,7 +231,6 @@ index 8b46efb..13d4f59 100644
 +};
 +extern kern_return_t
 +kern_work_interval_instance_ctl(thread_t thread, uint32_t ctl, struct kern_work_interval_instance_args *args);
-+#endif
  extern kern_return_t
  kern_work_interval_set_name(mach_port_name_t port_name, char *name, size_t len);
  extern kern_return_t
